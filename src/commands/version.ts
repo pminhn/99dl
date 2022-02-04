@@ -1,6 +1,6 @@
 import {Command, Flags} from '@oclif/core'
 
-export default class Download extends Command {
+export default class Version extends Command {
   static description = 'describe the command here'
 
   static examples = [
@@ -17,10 +17,10 @@ export default class Download extends Command {
   static args = [{name: 'file'}]
 
   public async run(): Promise<void> {
-    const {args, flags} = await this.parse(Download)
+    const {args, flags} = await this.parse(Version)
 
     const name = flags.name ?? 'world'
-    this.log(`hello ${name} from /Users/zsakvo/project/99dl/src/commands/download.ts`)
+    this.log(`hello ${name} from /Users/zsakvo/project/99dl/src/commands/version.ts`)
     if (args.file && flags.force) {
       this.log(`you input --force and --file: ${args.file}`)
     }

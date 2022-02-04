@@ -30,9 +30,7 @@ USAGE
 # Commands
 <!-- commands -->
 * [`99dl config [FILE]`](#99dl-config-file)
-* [`99dl download [FILE]`](#99dl-download-file)
-* [`99dl hello PERSON`](#99dl-hello-person)
-* [`99dl hello world`](#99dl-hello-world)
+* [`99dl download [BOOKID]`](#99dl-download-bookid)
 * [`99dl help [COMMAND]`](#99dl-help-command)
 * [`99dl plugins`](#99dl-plugins)
 * [`99dl plugins:inspect PLUGIN...`](#99dl-pluginsinspect-plugin)
@@ -40,6 +38,7 @@ USAGE
 * [`99dl plugins:link PLUGIN`](#99dl-pluginslink-plugin)
 * [`99dl plugins:uninstall PLUGIN...`](#99dl-pluginsuninstall-plugin)
 * [`99dl plugins update`](#99dl-plugins-update)
+* [`99dl version [FILE]`](#99dl-version-file)
 
 ## `99dl config [FILE]`
 
@@ -62,66 +61,26 @@ EXAMPLES
 
 _See code: [dist/commands/config.ts](https://github.com/zsakvo/99dl/blob/v2.0.0/dist/commands/config.ts)_
 
-## `99dl download [FILE]`
+## `99dl download [BOOKID]`
 
-describe the command here
+Download book with book id.
 
 ```
 USAGE
-  $ 99dl download [FILE] [-n <value>] [-f]
+  $ 99dl download [BOOKID] [-n <value>] [-t txt|epub|mobi]
 
 FLAGS
-  -f, --force
-  -n, --name=<value>  name to print
+  -n, --name=<value>          name to print
+  -t, --type=(txt|epub|mobi)  [default: txt]
 
 DESCRIPTION
-  describe the command here
+  Download book with book id.
 
 EXAMPLES
   $ 99dl download
 ```
 
-_See code: [dist/commands/download.ts](https://github.com/zsakvo/99dl/blob/v2.0.0/dist/commands/download.ts)_
-
-## `99dl hello PERSON`
-
-Say hello
-
-```
-USAGE
-  $ 99dl hello [PERSON] -f <value>
-
-ARGUMENTS
-  PERSON  Person to say hello to
-
-FLAGS
-  -f, --from=<value>  (required) Whom is saying hello
-
-DESCRIPTION
-  Say hello
-
-EXAMPLES
-  $ oex hello friend --from oclif
-  hello friend from oclif! (./src/commands/hello/index.ts)
-```
-
-_See code: [dist/commands/hello/index.ts](https://github.com/zsakvo/99dl/blob/v2.0.0/dist/commands/hello/index.ts)_
-
-## `99dl hello world`
-
-Say hello world
-
-```
-USAGE
-  $ 99dl hello world
-
-DESCRIPTION
-  Say hello world
-
-EXAMPLES
-  $ oex hello world
-  hello world! (./src/commands/hello/world.ts)
-```
+_See code: [dist/commands/download/index.ts](https://github.com/zsakvo/99dl/blob/v2.0.0/dist/commands/download/index.ts)_
 
 ## `99dl help [COMMAND]`
 
@@ -288,4 +247,25 @@ FLAGS
 DESCRIPTION
   Update installed plugins.
 ```
+
+## `99dl version [FILE]`
+
+describe the command here
+
+```
+USAGE
+  $ 99dl version [FILE] [-n <value>] [-f]
+
+FLAGS
+  -f, --force
+  -n, --name=<value>  name to print
+
+DESCRIPTION
+  describe the command here
+
+EXAMPLES
+  $ 99dl version
+```
+
+_See code: [dist/commands/version.ts](https://github.com/zsakvo/99dl/blob/v2.0.0/dist/commands/version.ts)_
 <!-- commandsstop -->

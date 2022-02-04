@@ -7,7 +7,7 @@
     "99dl": "./bin/run"
   },
   "homepage": "https://github.com/zsakvo/99dl",
-  "license": "GPLv3",
+  "license": "GPL-3.0",
   "main": "dist/index.js",
   "repository": "https://github.com/zsakvo/99dl",
   "files": [
@@ -19,11 +19,15 @@
   "dependencies": {
     "@oclif/core": "^1",
     "@oclif/plugin-help": "^5",
-    "@oclif/plugin-plugins": "^2.0.1"
+    "@oclif/plugin-plugins": "^2.0.1",
+    "axios": "^0.25.0",
+    "cheerio": "^1.0.0-rc.10",
+    "fs-extra": "^10.0.0"
   },
   "devDependencies": {
     "@oclif/test": "^2",
     "@types/chai": "^4",
+    "@types/fs-extra": "^9.0.13",
     "@types/mocha": "^9.0.0",
     "@types/node": "^16.9.4",
     "chai": "^4",
@@ -46,12 +50,7 @@
       "@oclif/plugin-help",
       "@oclif/plugin-plugins"
     ],
-    "topicSeparator": " ",
-    "topics": {
-      "hello": {
-        "description": "Say hello to the world and others"
-      }
-    }
+    "topicSeparator": " "
   },
   "scripts": {
     "build": "shx rm -rf dist && tsc -b",

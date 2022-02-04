@@ -1,14 +1,13 @@
 import { Command } from '@oclif/core';
-export default class Hello extends Command {
+export default class Version extends Command {
     static description: string;
     static examples: string[];
     static flags: {
-        from: import("@oclif/core/lib/interfaces").OptionFlag<string>;
+        name: import("@oclif/core/lib/interfaces").OptionFlag<string | undefined>;
+        force: import("@oclif/core/lib/interfaces").BooleanFlag<boolean>;
     };
     static args: {
         name: string;
-        description: string;
-        required: boolean;
     }[];
     run(): Promise<void>;
 }
