@@ -3,11 +3,11 @@ import { Listr } from 'listr2'
 import axios from 'axios'
 import * as fs from 'fs-extra'
 import * as path from 'path'
-import fetchBookInfo from '../../library/catalog'
-import fetchTxt from '../../library/txt'
-import fetchCover from '../../library/cover'
-import writeEpub from '../../library/epub'
-import genEpub from '../../library/archiver'
+import fetchBookInfo from '../library/catalog'
+import fetchTxt from '../library/txt'
+import fetchCover from '../library/cover'
+import writeEpub from '../library/epub'
+import genEpub from '../library/archiver'
 
 export default class Download extends Command {
   static description = 'Download book with book id.'
@@ -26,7 +26,7 @@ export default class Download extends Command {
     type: Flags.enum({
       char: 't',
       default: 'txt',
-      options: ['txt', 'epub', 'mobi'],
+      options: ['txt', 'epub'],
     }),
   }
 

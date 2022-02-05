@@ -1,7 +1,7 @@
 {
   "name": "99dl",
   "version": "2.0.0",
-  "description": "download books from 99csw",
+  "description": "Download books from 99csw",
   "author": "zsakvo",
   "bin": {
     "99dl": "./bin/run"
@@ -51,8 +51,7 @@
     "dirname": "99dl",
     "commands": "./dist/commands",
     "plugins": [
-      "@oclif/plugin-help",
-      "@oclif/plugin-plugins"
+      "@oclif/plugin-help"
     ],
     "topicSeparator": " "
   },
