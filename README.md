@@ -8,16 +8,14 @@ book extractor from 99csw.com
 [![License](https://img.shields.io/npm/l/99dl.svg)](https://github.com/zsakvo/99dl/blob/main/package.json)
 
 <!-- toc -->
-
-- [99dl](#99dl)
-- [Usage](#usage)
-- [Commands](#commands)
+* [99dl](#99dl)
+* [Usage](#usage)
+* [Commands](#commands)
 <!-- tocstop -->
 
 # Usage
 
 <!-- usage -->
-
 ```sh-session
 $ npm install -g 99dl
 $ 99dl COMMAND
@@ -29,16 +27,14 @@ USAGE
   $ 99dl COMMAND
 ...
 ```
-
 <!-- usagestop -->
 
 # Commands
 
 <!-- commands -->
-
-- [`99dl download [BOOKID]`](#99dl-download-bookid)
-- [`99dl help [COMMAND]`](#99dl-help-command)
-- [`99dl version`](#99dl-version)
+* [`99dl download [BOOKID]`](#99dl-download-bookid)
+* [`99dl help [COMMAND]`](#99dl-help-command)
+* [`99dl version`](#99dl-version)
 
 ## `99dl download [BOOKID]`
 
@@ -59,7 +55,7 @@ EXAMPLES
   $ 99dl download
 ```
 
-_See code: [src/commands/download.ts](https://github.com/zsakvo/99dl/blob/v2.0.0/src/commands/download.ts)_
+_See code: [dist/commands/download.ts](https://github.com/zsakvo/99dl/blob/v2.0.0/dist/commands/download.ts)_
 
 ## `99dl help [COMMAND]`
 
@@ -93,6 +89,5 @@ DESCRIPTION
   Show cli version
 ```
 
-_See code: [src/commands/version.ts](https://github.com/zsakvo/99dl/blob/v2.0.0/src/commands/version.ts)_
-
+_See code: [dist/commands/version.ts](https://github.com/zsakvo/99dl/blob/v2.0.0/dist/commands/version.ts)_
 <!-- commandsstop -->
