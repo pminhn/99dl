@@ -67,10 +67,10 @@ Download book with book id.
 
 ```
 USAGE
-  $ 99dl download [BOOKID] [-n <value>] [-t txt|epub|mobi]
+  $ 99dl download [BOOKID] [-c <value>] [-t txt|epub|mobi]
 
 FLAGS
-  -n, --name=<value>          name to print
+  -c, --cover=<value>         use custom cover url
   -t, --type=(txt|epub|mobi)  [default: txt]
 
 DESCRIPTION

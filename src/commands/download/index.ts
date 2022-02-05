@@ -3,8 +3,11 @@ import { Listr } from 'listr2'
 import axios from 'axios'
 import * as fs from 'fs-extra'
 import * as path from 'path'
-import fetchBookInfo from './lib/catalog'
-import fetchTxt from './lib/txt'
+import fetchBookInfo from '../../library/catalog'
+import fetchTxt from '../../library/txt'
+import fetchCover from '../../library/cover'
+import writeEpub from '../../library/epub'
+import genEpub from '../../library/archiver'
 
 export default class Download extends Command {
   static description = 'Download book with book id.'
@@ -19,7 +22,7 @@ export default class Download extends Command {
 
   static flags = {
     // flag with a value (-n, --name=VALUE)
-    name: Flags.string({ char: 'n', description: 'name to print' }),
+    cover: Flags.string({ char: 'c', description: 'use custom cover url' }),
     type: Flags.enum({
       char: 't',
       default: 'txt',
@@ -73,11 +76,12 @@ export default class Download extends Command {
       },
     })
 
+    // 指定下载任务
     const tasks = new Listr<Ctx>([
       {
         title: '获取书籍信息',
         task: async (ctx: Ctx, task) => {
-          const book = await fetchBookInfo(bookId)
+          const book = await fetchBookInfo(bookId, flags.cover)
           if (book) {
             ctx.book = book
             task.title = `《${book.name}》`
@@ -113,7 +117,60 @@ export default class Download extends Command {
           }
         },
       },
+      {
+        title: '创建临时文件',
+        enabled: flags.type === 'epub',
+        task: async (ctx, task) => {
+          const tmpFilePath = path.join(config.dir, bookId)
+          if (fs.existsSync(tmpFilePath)) fs.removeSync(tmpFilePath)
+          fs.mkdirSync(tmpFilePath)
+          fs.createFileSync(path.join(tmpFilePath, 'mimetype'))
+          fs.writeFileSync(
+            path.join(tmpFilePath, 'mimetype'),
+            'application/epub+zip'
+          )
+          fs.mkdirSync(path.join(tmpFilePath, 'META-INF'))
+          fs.mkdirSync(path.join(tmpFilePath, 'OPS'))
+          fs.mkdirSync(path.join(tmpFilePath, 'OPS', 'image'))
+          fs.mkdirSync(path.join(tmpFilePath, 'OPS', 'css'))
+          fs.mkdirSync(path.join(tmpFilePath, 'OPS', 'xhtml'))
+        },
+      },
+      {
+        title: '下载封面',
+        enabled: flags.type === 'epub',
+        task: async (ctx, task) => {
+          const res = await fetchCover(ctx.book!)
+          if (!res.success) throw new Error(res.msg)
+        },
+      },
+      {
+        title: '写出文件',
+        enabled: flags.type === 'epub',
+        task: async (ctx, task) => {
+          task.title = `写出文件\t0/${ctx.book!.catalogs.length}`
+          await writeEpub(ctx.book!, task)
+          task.title = '写出成功'
+        },
+      },
+      {
+        title: '打包文件',
+        enabled: flags.type === 'epub',
+        task: async (ctx, task) => {
+          await genEpub(ctx.book!)
+        },
+      },
+      {
+        title: '清理工作目录',
+        enabled: flags.type === 'epub',
+        task: async (ctx, task) => {
+          const tmpFilePath = path.join(config.dir, bookId)
+          if (fs.existsSync(tmpFilePath)) fs.removeSync(tmpFilePath)
+        },
+      },
     ])
+
+    // 执行任务
     tasks.run()
   }
 }

@@ -7,10 +7,12 @@ interface Config {
 }
 
 interface Book {
+  bid: string
   name: string
   author: string
   cover: string
   catalogs: Array<string>
+  chapters: Array<string>
 }
 
 interface writeRes {

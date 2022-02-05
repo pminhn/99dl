@@ -1,6 +1,7 @@
 import * as cheerio from 'cheerio'
+import { getHtml } from './const'
 
-let client: string, box: any, star: number
+let client: string, box: any, star: number, epub: boolean
 
 const base64 = {
   map: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',
@@ -23,7 +24,7 @@ const base64 = {
   },
 }
 
-function _load() {
+function _load(): string | Array<string> {
   let nodes = []
   var e = base64.decode(client).split(/[A-Z]+%/)
   var j = 0
@@ -43,9 +44,9 @@ function _load() {
       j = j + 2
     }
   }
-  let result = ''
+  let result: Array<string> | string = epub ? [] : ''
   for (var s = 0; s < nodes.length; s++) {
-    result += nodes[s] + '\n'
+    epub ? (result as Array<string>).push(nodes[s]) : nodes[s] + '\n'
   }
   return result
 }
@@ -66,13 +67,21 @@ function _init(a: any) {
   return _load()
 }
 
-function decode(html: string, key: string): string {
+function decode(html: string, isEpub = false): string {
   var $ = cheerio.load(html, { decodeEntities: false })
+  const key = $('meta[name=client]').attr('content')
+  client = key!
+  epub = isEpub
+  const content = $('#content')
+  const title = $('h2').text()
+  $ = cheerio.load('<div id="content">' + content.html() + '</div>')
   $(
     'abbr,bdi,command,footer,keygen,mark,strike,acronym,bdo,big,site,code,dfn,kbd,q,s,samp,tt,u,var,cite,details,figure'
   ).remove()
-  client = key
-  return _init($('#content'))
+  const contentString = _init($('#content'))
+  return !epub
+    ? `${title}\n\n${contentString}`
+    : getHtml(title, contentString as Array<string>)
 }
 
 export default decode

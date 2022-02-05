@@ -1,24 +1,29 @@
 import * as cheerio from 'cheerio'
-async function fetchBookInfo(bid: String): Promise<Book | null> {
+async function fetchBookInfo(
+  bid: string,
+  cover?: string
+): Promise<Book | null> {
   const { ajax } = globalThis
   const bookUrl = `/book/${bid}/index.htm`
   const res = await ajax.get(bookUrl)
-  return _parse(res.data)
+  return _parse(bid, res.data, cover)
 }
 
-function _parse(html: string): Book | null {
+function _parse(bid: string, html: string, cover?: string): Book | null {
   const $ = cheerio.load(html)
   const title = $('#dir')
   const logs = $('dd', title)
   const name = $('h2', html).text()
   let author = ''
-  let catalogs: Array<any> = []
+  let catalogs: Array<string> = []
+  let chapters: Array<string> = []
   $('a', $('h4', html).first()).each((_, ele) => {
     author += (ele.children[0] as any).data
   })
-  const coverSrc = $('img', html).first().attr('src')
+  const coverSrc = cover || $('img', html).first().attr('src')
   logs.each((_, elem) => {
-    catalogs.push($('a', elem).attr('href'))
+    catalogs.push(String($('a', elem).attr('href')))
+    chapters.push(String($('a', elem).text()))
   })
   if (
     _isEmpty(name) ||
@@ -29,10 +34,12 @@ function _parse(html: string): Book | null {
     return null
   } else {
     return {
+      bid,
       name: name,
       author: author,
       cover: !coverSrc!.includes('http') ? 'https:' + coverSrc : coverSrc!,
       catalogs: catalogs,
+      chapters: chapters,
     }
   }
 }
