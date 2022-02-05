@@ -1,4 +1,5 @@
 import { Command, Flags } from '@oclif/core'
+import { Listr } from 'listr2'
 import axios from 'axios'
 import * as fs from 'fs-extra'
 import * as path from 'path'
@@ -71,21 +72,53 @@ export default class Download extends Command {
         'User-Agent': config.ua,
       },
     })
-    console.log('Fetching Book Info...')
-    const book = await fetchBookInfo(bookId)
-    if (!book) this.error('Book not found!')
 
-    // 根据 flag 触发对应的下载
-    switch (flags.type) {
-      case 'txt':
-        const res = await fetchTxt(book)
-        if (res.success) {
-          this.log('Download success!')
-          this.exit(0)
-        } else {
-          this.warn(res.msg!)
-        }
-        break
-    }
+    const tasks = new Listr<Ctx>([
+      {
+        title: '获取书籍信息',
+        task: async (ctx: Ctx, task) => {
+          const book = await fetchBookInfo(bookId)
+          if (book) {
+            ctx.book = book
+            task.title = `《${book.name}》`
+          } else {
+            throw new Error('书籍信息获取失败')
+          }
+        },
+      },
+      {
+        title: '拉取章节',
+        enabled: flags.type === 'txt',
+        task: async (ctx, task) => {
+          task.title = `拉取章节\t0/${ctx.book!.catalogs.length}`
+          ctx.txt = await fetchTxt(ctx.book!, task)
+          task.title = '章节获取成功'
+        },
+      },
+      {
+        title: '写出文件',
+        enabled: flags.type === 'txt',
+        task: async (ctx, task) => {
+          try {
+            const bookFilePath = path.join(
+              config.dir,
+              `${ctx.book!.name}-${ctx.book!.author}.txt`
+            )
+            if (fs.existsSync(bookFilePath)) fs.removeSync(bookFilePath)
+            fs.createFileSync(bookFilePath)
+            fs.writeFileSync(bookFilePath, ctx.txt)
+            task.title = '写出成功'
+          } catch (err: any) {
+            return new Error(err.msg)
+          }
+        },
+      },
+    ])
+    tasks.run()
   }
+}
+
+interface Ctx {
+  book: Book | null
+  txt: string
 }

@@ -1,11 +1,13 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const tslib_1 = require("tslib");
 const core_1 = require("@oclif/core");
-const axios_1 = require("axios");
-const fs = require("fs-extra");
-const path = require("path");
-const catalog_1 = require("./lib/catalog");
-const txt_1 = require("./lib/txt");
+const listr2_1 = require("listr2");
+const axios_1 = (0, tslib_1.__importDefault)(require("axios"));
+const fs = (0, tslib_1.__importStar)(require("fs-extra"));
+const path = (0, tslib_1.__importStar)(require("path"));
+const catalog_1 = (0, tslib_1.__importDefault)(require("./lib/catalog"));
+const txt_1 = (0, tslib_1.__importDefault)(require("./lib/txt"));
 class Download extends core_1.Command {
     async run() {
         const reg = new RegExp('^[0-9]*$');
@@ -43,23 +45,48 @@ class Download extends core_1.Command {
                 'User-Agent': config.ua,
             },
         });
-        console.log('Fetching Book Info...');
-        const book = await (0, catalog_1.default)(bookId);
-        if (!book)
-            this.error('Book not found!');
-        // 根据 flag 触发对应的下载
-        switch (flags.type) {
-            case 'txt':
-                const res = await (0, txt_1.default)(book);
-                if (res.success) {
-                    this.log('Download success!');
-                    this.exit(0);
-                }
-                else {
-                    this.warn(res.msg);
-                }
-                break;
-        }
+        const tasks = new listr2_1.Listr([
+            {
+                title: '获取书籍信息',
+                task: async (ctx, task) => {
+                    const book = await (0, catalog_1.default)(bookId);
+                    if (book) {
+                        ctx.book = book;
+                        task.title = `《${book.name}》`;
+                    }
+                    else {
+                        throw new Error('书籍信息获取失败');
+                    }
+                },
+            },
+            {
+                title: '拉取章节',
+                enabled: flags.type === 'txt',
+                task: async (ctx, task) => {
+                    task.title = `拉取章节\t0/${ctx.book.catalogs.length}`;
+                    ctx.txt = await (0, txt_1.default)(ctx.book, task);
+                    task.title = '章节获取成功';
+                },
+            },
+            {
+                title: '写出文件',
+                enabled: flags.type === 'txt',
+                task: async (ctx, task) => {
+                    try {
+                        const bookFilePath = path.join(config.dir, `${ctx.book.name}-${ctx.book.author}.txt`);
+                        if (fs.existsSync(bookFilePath))
+                            fs.removeSync(bookFilePath);
+                        fs.createFileSync(bookFilePath);
+                        fs.writeFileSync(bookFilePath, ctx.txt);
+                        task.title = '写出成功';
+                    }
+                    catch (err) {
+                        return new Error(err.msg);
+                    }
+                },
+            },
+        ]);
+        tasks.run();
     }
 }
 exports.default = Download;

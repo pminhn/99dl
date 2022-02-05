@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-const cheerio = require("cheerio");
+const tslib_1 = require("tslib");
+const cheerio = (0, tslib_1.__importStar)(require("cheerio"));
 let client, box, star;
 const base64 = {
     map: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',

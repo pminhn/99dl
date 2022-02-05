@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-const cheerio = require("cheerio");
+const tslib_1 = require("tslib");
+const cheerio = (0, tslib_1.__importStar)(require("cheerio"));
 async function fetchBookInfo(bid) {
     const { ajax } = globalThis;
     const bookUrl = `/book/${bid}/index.htm`;
