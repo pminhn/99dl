@@ -11,10 +11,7 @@ async function writeEpub(book: Book, task: any) {
   )
 
   // 写出 nav
-  _writeFile(
-    path.join(config.dir, book.bid, 'OPS', 'xhtml', 'nav.xhtml'),
-    getNav(book)
-  )
+  _writeFile(path.join(config.dir, book.bid, 'OPS', 'nav.xhtml'), getNav(book))
 
   // 写出 style
   _writeFile(

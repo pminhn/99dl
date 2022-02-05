@@ -24,7 +24,7 @@ const getPackageOpf = (book: Book) => {
 <manifest>
   <item id="cover" properties="cover-image" href="image/cover.jpg" media-type="image/jpeg"/>
   ${manifestItems}
-  <item id="nav"  href="xhtml/nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
+  <item id="nav"  href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
   <item id="style"  href="css/style.css" media-type="text/css"/>
 </manifest>
 <spine>
@@ -50,7 +50,7 @@ const getNav = (book: Book) => {
     .map((cpt, index) => {
       const arr = cpt.split('/')
       const fileName = arr[arr.length - 1].replace('.htm', '.xhtml')
-      return `<li><a href="${fileName}">${book.chapters[index]}</a></li>`
+      return `<li><a href="xhtml/${fileName}">${book.chapters[index]}</a></li>`
     })
     .join('\n')
   return `<html
@@ -60,7 +60,7 @@ const getNav = (book: Book) => {
 >
   <head>
     <title>目录</title>
-    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
     <p class="empty-block-1"><br /></p>
@@ -113,6 +113,7 @@ font-family: Charmonman;
 .title{
   margin: 1em 0 1.25em 0;
   font-size: 1.125em;
+  font-weight: bold;
 }
 
 a {
