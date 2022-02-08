@@ -180,7 +180,7 @@ export default class Download extends Command {
     ])
 
     // 执行任务
-    tasks.run()
+    await tasks.run()
   }
 }
 
