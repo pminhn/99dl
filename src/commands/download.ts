@@ -168,6 +168,15 @@ export default class Download extends Command {
           if (fs.existsSync(tmpFilePath)) fs.removeSync(tmpFilePath)
         },
       },
+      {
+        title: '书籍下载完毕',
+        enabled: true,
+        task: async (ctx, task) => {
+          task.title = `书籍已下载到 ${config.dir}/${ctx.book!.name}-${
+            ctx.book!.author
+          }.${flags.type}`
+        },
+      },
     ])
 
     // 执行任务
