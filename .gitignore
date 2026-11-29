@@ -1,6 +1,7 @@
 .vscode/*
 download/*
 dist/*
+*.tsbuildinfo
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json

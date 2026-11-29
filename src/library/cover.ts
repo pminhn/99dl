@@ -1,6 +1,6 @@
 import axios from 'axios'
-import path from 'path'
-import * as fs from 'fs-extra'
+import fs from 'fs-extra'
+import path from 'node:path'
 
 async function fetchCover(book: Book): Promise<writeRes> {
   try {
@@ -9,19 +9,19 @@ async function fetchCover(book: Book): Promise<writeRes> {
       book.bid,
       'OPS',
       'image',
-      'cover.jpg'
+      'cover.jpg',
     )
     fs.createFileSync(coverPath)
-    const res = await axios.get(book.cover, { responseType: 'stream' })
+    const res = await axios.get(book.cover, {responseType: 'stream'})
     const writer = fs.createWriteStream(coverPath)
     await res.data.pipe(writer)
     return {
       success: true,
     }
-  } catch (err: any) {
+  } catch (error: any) {
     return {
+      msg: String(error),
       success: false,
-      msg: String(err),
     }
   }
 }

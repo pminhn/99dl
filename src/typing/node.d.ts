@@ -1,8 +1,8 @@
-import { Axios } from 'axios'
+import {type AxiosInstance} from 'axios'
 
 declare global {
   var config: Config
-  var ajax: Axios
+  var ajax: AxiosInstance
 }
 
 export {}

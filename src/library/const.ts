@@ -1,15 +1,16 @@
 import dayjs from 'dayjs'
+
 const getPackageOpf = (book: Book) => {
   const manifestItems: string = book.catalogs
-    .map((cpt, index) => {
-      const arr = cpt.split('/')
-      const fileName = arr[arr.length - 1].replace('.htm', '.xhtml')
-      return `<item id="chapter${index}"  href="xhtml/${fileName}" media-type="application/xhtml+xml"/>`
-    })
-    .join('\n')
+  .map((cpt, index) => {
+    const arr = cpt.split('/')
+    const fileName = arr[arr.length - 1].replace('.htm', '.xhtml')
+    return `<item id="chapter${index}"  href="xhtml/${fileName}" media-type="application/xhtml+xml"/>`
+  })
+  .join('\n')
   const spineItems: string = book.catalogs
-    .map((_, index) => `<itemref idref="chapter${index}" />`)
-    .join('\n')
+  .map((_, index) => `<itemref idref="chapter${index}" />`)
+  .join('\n')
   return `<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" xml:lang="en" unique-identifier="q">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
@@ -35,24 +36,22 @@ const getPackageOpf = (book: Book) => {
   `
 }
 
-const getContainer = () => {
-  return `<?xml version="1.0" encoding="UTF-8" ?>
+const getContainer = () => `<?xml version="1.0" encoding="UTF-8" ?>
 <container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
     <rootfiles>
       <rootfile full-path="OPS/package.opf" media-type="application/oebps-package+xml"/>
     </rootfiles>
 </container>
   `
-}
 
 const getNav = (book: Book) => {
   const lis: string = book.catalogs
-    .map((cpt, index) => {
-      const arr = cpt.split('/')
-      const fileName = arr[arr.length - 1].replace('.htm', '.xhtml')
-      return `<li><a href="xhtml/${fileName}">${book.chapters[index]}</a></li>`
-    })
-    .join('\n')
+  .map((cpt, index) => {
+    const arr = cpt.split('/')
+    const fileName = arr[arr.length - 1].replace('.htm', '.xhtml')
+    return `<li><a href="xhtml/${fileName}">${book.chapters[index]}</a></li>`
+  })
+  .join('\n')
   return `<html
   xmlns="http://www.w3.org/1999/xhtml"
   xmlns:epub="http://www.idpf.org/2007/ops"
@@ -76,8 +75,8 @@ const getNav = (book: Book) => {
   `
 }
 
-const getHtml = (title: string, paragraphs: Array<string>) => {
-  const bodyContent = paragraphs.map((p) => `<p>${p}</p>`).join('\n')
+const getHtml = (title: string, paragraphs: string[]) => {
+  const bodyContent = paragraphs.map(p => `<p>${p}</p>`).join('\n')
   return `<html
   xmlns="http://www.w3.org/1999/xhtml"
   xmlns:epub="http://www.idpf.org/2007/ops"
@@ -97,8 +96,7 @@ const getHtml = (title: string, paragraphs: Array<string>) => {
 `
 }
 
-const getStyle = () => {
-  return `.woff2 {
+const getStyle = () => `.woff2 {
 font-family: "Open Sans";
 }
 
@@ -130,6 +128,7 @@ ol {
   padding-inline-start: 0px;
 }
   `
-}
 
-export { getPackageOpf, getNav, getHtml, getContainer, getStyle }
+export {
+  getContainer, getHtml, getNav, getPackageOpf, getStyle,
+}

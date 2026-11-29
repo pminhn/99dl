@@ -1,21 +1,21 @@
-interface Config {
-  dir: string
-  ua: string
-  baseUrl: string
-  timeout: number
-  thread: number
+type Config = {
+  baseUrl: string;
+  dir: string;
+  thread: number;
+  timeout: number;
+  ua: string;
 }
 
-interface Book {
-  bid: string
-  name: string
-  author: string
-  cover: string
-  catalogs: Array<string>
-  chapters: Array<string>
+type Book = {
+  author: string;
+  bid: string;
+  catalogs: string[];
+  chapters: string[];
+  cover: string;
+  name: string;
 }
 
-interface writeRes {
-  success: boolean
-  msg?: string
+type writeRes = {
+  msg?: string;
+  success: boolean;
 }

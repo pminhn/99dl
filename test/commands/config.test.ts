@@ -1,17 +1,12 @@
-import {expect, test} from '@oclif/test'
+import {runCommand} from '@oclif/test'
+import assert from 'node:assert/strict'
 
-describe('config', () => {
-  test
-  .stdout()
-  .command(['config'])
-  .it('runs hello', ctx => {
-    expect(ctx.stdout).to.contain('hello world')
-  })
+describe('help', () => {
+  it('lists the available commands', async () => {
+    const {error, stdout} = await runCommand(['help'], {root: process.cwd()}, {testNodeEnv: 'production'})
 
-  test
-  .stdout()
-  .command(['config', '--name', 'jeff'])
-  .it('runs hello --name jeff', ctx => {
-    expect(ctx.stdout).to.contain('hello jeff')
+    assert.equal(error, undefined)
+    assert.match(stdout, /download/)
+    assert.match(stdout, /version/)
   })
 })

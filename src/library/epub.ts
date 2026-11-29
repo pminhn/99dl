@@ -1,13 +1,19 @@
-import * as fs from 'fs-extra'
-import path from 'path'
-import { getContainer, getNav, getPackageOpf, getStyle } from './const'
-import decode from './decode'
+import fs from 'fs-extra'
+import path from 'node:path'
+
+import {
+  getContainer,
+  getNav,
+  getPackageOpf,
+  getStyle,
+} from './const.js'
+import decode from './decode.js'
 
 async function writeEpub(book: Book, task: any) {
   // 写出 package.opf
   _writeFile(
     path.join(config.dir, book.bid, 'OPS', 'package.opf'),
-    getPackageOpf(book)
+    getPackageOpf(book),
   )
 
   // 写出 nav
@@ -16,13 +22,13 @@ async function writeEpub(book: Book, task: any) {
   // 写出 style
   _writeFile(
     path.join(config.dir, book.bid, 'OPS', 'css', 'style.css'),
-    getStyle()
+    getStyle(),
   )
 
   // 写出 container
   _writeFile(
     path.join(config.dir, book.bid, 'META-INF', 'container.xml'),
-    getContainer()
+    getContainer(),
   )
 
   // 写出 chapters

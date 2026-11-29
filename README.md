@@ -5,7 +5,7 @@ book extractor from 99csw.com
 [![oclif](https://img.shields.io/badge/cli-oclif-brightgreen.svg)](https://oclif.io)
 [![Version](https://img.shields.io/npm/v/99dl.svg)](https://npmjs.org/package/99dl)
 [![Downloads/week](https://img.shields.io/npm/dw/99dl.svg)](https://npmjs.org/package/99dl)
-[![License](https://img.shields.io/npm/l/99dl.svg)](https://github.com/zsakvo/99dl/blob/main/package.json)
+[![License](https://img.shields.io/npm/l/99dl.svg)](https://github.com/pminhn/99dl/blob/main/package.json)
 
 <!-- toc -->
 
@@ -61,7 +61,7 @@ EXAMPLES
   $ 99dl download
 ```
 
-_See code: [src/commands/download.ts](https://github.com/zsakvo/99dl/blob/v2.0.0/src/commands/download.ts)_
+_See code: [src/commands/download.ts](https://github.com/pminhn/99dl/blob/v2.0.0/src/commands/download.ts)_
 
 ## `99dl help [COMMAND]`
 
@@ -95,6 +95,6 @@ DESCRIPTION
   Show cli version
 ```
 
-_See code: [src/commands/version.ts](https://github.com/zsakvo/99dl/blob/v2.0.0/src/commands/version.ts)_
+_See code: [src/commands/version.ts](https://github.com/pminhn/99dl/blob/v2.0.0/src/commands/version.ts)_
 
 <!-- commandsstop -->
