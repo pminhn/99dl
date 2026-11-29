@@ -1,6 +1,8 @@
 type Config = {
   baseUrl: string;
+  cookie?: string;
   dir: string;
+  headers?: Record<string, string>;
   thread: number;
   timeout: number;
   ua: string;

@@ -6,6 +6,7 @@ import path from 'node:path'
 
 import genEpub from '../library/archiver.js'
 import fetchBookInfo from '../library/catalog.js'
+import {attachCloudflareHandler} from '../library/cloudflare.js'
 import fetchCover from '../library/cover.js'
 import writeEpub from '../library/epub.js'
 import fetchTxt from '../library/txt.js'
@@ -70,10 +71,13 @@ export default class Download extends Command {
     globalThis.ajax = axios.create({
       baseURL: config.baseUrl,
       headers: {
+        ...config.headers,
+        ...(config.cookie && {Cookie: config.cookie}),
         'User-Agent': config.ua,
       },
       timeout: config.timeout,
     })
+    attachCloudflareHandler(globalThis.ajax)
 
     // 指定下载任务
     const tasks = new Listr<Ctx>([

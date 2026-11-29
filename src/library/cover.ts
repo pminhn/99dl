@@ -1,4 +1,3 @@
-import axios from 'axios'
 import fs from 'fs-extra'
 import path from 'node:path'
 
@@ -12,7 +11,7 @@ async function fetchCover(book: Book): Promise<writeRes> {
       'cover.jpg',
     )
     fs.createFileSync(coverPath)
-    const res = await axios.get(book.cover, {responseType: 'stream'})
+    const res = await globalThis.ajax.get(book.cover, {responseType: 'stream'})
     const writer = fs.createWriteStream(coverPath)
     await res.data.pipe(writer)
     return {
