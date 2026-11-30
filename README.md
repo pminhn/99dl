@@ -118,3 +118,9 @@ DESCRIPTION
 _See code: [src/commands/version.ts](https://github.com/pminhn/99dl/blob/v2.0.0/src/commands/version.ts)_
 
 <!-- commandsstop -->
+
+## Logos
+
+![Vibe-coded](Vibe-coded.png)
+
+![works-on-my-machine](works-on-my-machine.png)
