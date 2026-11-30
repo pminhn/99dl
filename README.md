@@ -11,6 +11,7 @@ book extractor from 99csw.com
 
 - [99dl](#99dl)
 - [Usage](#usage)
+- [Cloudflare check](#cloudflare-check)
 - [Commands](#commands)
 <!-- tocstop -->
 
@@ -31,6 +32,25 @@ USAGE
 ```
 
 <!-- usagestop -->
+
+# Cloudflare check
+
+`99csw.com` may show a Cloudflare security check. When that happens, `99dl` briefly opens a local Chrome or Edge window to complete the check and then retries the request automatically. If neither browser is installed, or the check cannot be completed, you can supply the values manually in the config file:
+
+```json
+{
+  "cookie": "cf_clearance=...; PHPSESSID=...",
+  "ua": "Mozilla/5.0 (...) Chrome/... Safari/537.36"
+}
+```
+
+The `cookie` and `ua` must come from the same browser session. Find them in your browser after visiting `https://www.99csw.com`, then copy them into the config file. Optional extra request headers can be set with `headers`.
+
+Config file locations:
+
+- Windows: `%LOCALAPPDATA%\99dl\config.json`
+- macOS: `~/Library/Application Support/99dl/config.json`
+- Linux: `~/.config/99dl/config.json`
 
 # Commands
 
